@@ -2,13 +2,85 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fangspiel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1a2e">
+<title>Present Catcher</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="game">
+<div id="game" class="bg-nacht">
+    <div class="snow snow-back"></div>
+    <div class="snow snow-front"></div>
+    <div class="lights"></div>
+
+    <div id="hud">
+        <div id="score-box">
+            <span class="label">Punkte</span>
+            <span id="score">0</span>
+        </div>
+        <div id="boost">x2</div>
+        <div id="lives"></div>
+        <button id="music-btn" class="icon-btn" aria-label="Musik an oder aus"></button>
+    </div>
+
     <div id="player"></div>
+
+    <div id="start" class="screen show">
+        <div class="card">
+            <h1>Present<br>Catcher</h1>
+            <p class="sub">Halte den Korb mit dem Finger und fang alles auf, was vom Himmel fällt!</p>
+
+            <div class="rules">
+                <div class="rule">
+                    <div class="icons">
+                        <img src="img/kugel.png" alt="">
+                        <img src="img/lebkuchen.png" alt="">
+                        <img src="img/zuckerstange.png" alt="">
+                        <img src="img/geschenk.png" alt="">
+                    </div>
+                    <span>fangen = <b>1 Punkt</b></span>
+                </div>
+                <div class="rule">
+                    <div class="icons"><img src="img/szaloncukor.png" alt="" class="wide"></div>
+                    <span>Szaloncukor = <b>3 Punkte</b></span>
+                </div>
+                <div class="rule">
+                    <div class="icons"><img src="img/stern.png" alt=""></div>
+                    <span>Stern = <b>doppelte Punkte</b> für 5 Sek.</span>
+                </div>
+                <div class="rule bad">
+                    <div class="icons">
+                        <img src="img/kohle.png" alt="">
+                        <img src="img/stiefel.png" alt="">
+                    </div>
+                    <span>ausweichen! kostet ein <b>Leben</b></span>
+                </div>
+                <p class="hint">Fällt etwas Gutes daneben, ist auch ein Leben weg. Du hast 3.</p>
+            </div>
+
+            <div class="pick">
+                <span class="label">Hintergrund</span>
+                <div class="pick-row">
+                    <button class="bg-btn bg-nacht" data-bg="nacht">Winternacht</button>
+                    <button class="bg-btn bg-stube" data-bg="stube">Stube</button>
+                    <button class="bg-btn bg-nordlicht" data-bg="nordlicht">Nordlicht</button>
+                </div>
+            </div>
+
+            <button id="start-btn" class="big-btn">Los geht's!</button>
+        </div>
+    </div>
+
+    <div id="over" class="screen">
+        <div class="card">
+            <h2>Vorbei!</h2>
+            <p class="sub">Du hast gefangen:</p>
+            <div id="final-score">0</div>
+            <p id="best" class="best"></p>
+            <button id="restart-btn" class="big-btn">Nochmal spielen</button>
+            <button id="menu-btn" class="small-btn">Zum Menü</button>
+        </div>
+    </div>
 </div>
 <script src="script.js"></script>
 </body>
